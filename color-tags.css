@@ -1,0 +1,113 @@
+/* ─── Dashboard – Color Tags (vraies couleurs Pantone TCX) ──── */
+
+.sc-colors-wrap.sc-colors-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 6px 10px 5px;
+    border-top: 1px solid var(--border, #e5e7eb);
+    border-bottom: 1px solid var(--border, #e5e7eb);
+}
+
+.sc-colors-lbl {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted, #9ca3af);
+    line-height: 1;
+    margin-bottom: 3px;
+}
+
+.sc-color-tags-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.sc-color-tag {
+    display: inline-flex;
+    align-items: stretch;
+    border-radius: 6px;
+    background: var(--surface-2, #f3f4f6);
+    border: 1px solid var(--border, #e5e7eb);
+    overflow: hidden;
+    transition: box-shadow 0.12s, border-color 0.12s;
+    cursor: default;
+    max-width: 160px;
+}
+
+.sc-color-tag:hover {
+    border-color: var(--border-strong, #d1d5db);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.10);
+}
+
+/* Bloc couleur Pantone réel — 18px de large, pleine hauteur */
+.sc-color-bar {
+    display: inline-block;
+    width: 18px;
+    min-width: 18px;
+    flex-shrink: 0;
+    align-self: stretch;
+    box-shadow: inset -1px 0 0 rgba(0,0,0,0.10);
+}
+
+/* Nom GMT Color */
+.sc-color-gmt {
+    font-weight: 700;
+    font-size: 9.5px;
+    letter-spacing: 0.04em;
+    color: var(--text-primary, #111827);
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 4px 6px 2px 5px;
+    line-height: 1.2;
+}
+
+/* Référence Pantone */
+.sc-color-pantone {
+    font-size: 9px;
+    font-weight: 400;
+    color: var(--text-muted, #9ca3af);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0 6px 4px 5px;
+    line-height: 1.2;
+    display: block;
+}
+
+/* Quand les deux (GMT + Pantone) sont affichés, on stacks verticalement */
+.sc-color-tag:has(.sc-color-pantone) .sc-color-gmt {
+    padding-bottom: 0;
+}
+
+/* ── Dark mode ─────────────────────────────────────────────── */
+[data-theme="dark"] .sc-color-tag,
+.dark .sc-color-tag {
+    background: var(--surface-2, #1e2130);
+    border-color: var(--border, #2e3347);
+}
+[data-theme="dark"] .sc-color-tag:hover,
+.dark .sc-color-tag:hover {
+    border-color: var(--border-strong, #3e4560);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.30);
+}
+[data-theme="dark"] .sc-color-gmt,
+.dark .sc-color-gmt {
+    color: var(--text-primary, #e5e7eb);
+}
+[data-theme="dark"] .sc-color-bar,
+.dark .sc-color-bar {
+    box-shadow: inset -1px 0 0 rgba(255,255,255,0.08);
+}
+
+/* Wrapper texte (GMT + Pantone empilés) */
+.sc-color-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+}
